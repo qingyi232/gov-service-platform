@@ -1,0 +1,240 @@
+================================================================================
+                  周口店镇政务服务便民平台 - 代码说明文档
+================================================================================
+
+================================================================================
+一、项目结构说明
+================================================================================
+
+根目录文件：
+├── index.html              # 首页（快速办事入口、搜索、最新政策、办事指南）
+├── login.html              # 登录页面（用户登录+管理员登录切换）
+├── register.html           # 用户注册页面（手机号注册）
+├── service.html            # 办事服务页面（个人/企业/民生分类）
+├── policy.html             # 政策查询页面（分类浏览+搜索）
+├── feedback.html           # 互动反馈页面（咨询/建议/投诉）
+├── tools.html              # 便民辅助页面（错峰提醒、进度查询、社保等）
+├── order.html              # 我的工单页面（工单列表+取消工单）
+├── search.php              # 搜索结果页面（政策+服务综合搜索）
+├── captcha.php             # 验证码生成脚本
+├── 404.html                # 404错误页面
+├── 500.html                # 500错误页面
+├── .htaccess               # Apache配置文件
+
+目录结构：
+├── admin/                  # 管理后台
+│   └── index.html          # 管理后台单页应用
+├── api/                    # API接口目录（50+个PHP接口）
+│   ├── login.php           # 用户/管理员登录
+│   ├── register.php        # 用户注册
+│   ├── logout.php          # 退出登录
+│   ├── get_services.php    # 获取服务列表
+│   ├── get_service_detail.php  # 获取服务详情
+│   ├── submit_order.php    # 提交工单
+│   ├── get_orders.php      # 获取用户工单列表
+│   ├── cancel_order.php    # 取消工单（用户主动取消待处理工单）
+│   ├── check_progress.php  # 进度查询（支持关键词：工单号/事项名称）
+│   ├── get_policies.php    # 获取政策列表
+│   ├── search_policies.php # 搜索政策
+│   ├── submit_feedback.php # 提交反馈
+│   ├── query_social_security.php  # 社保查询
+│   ├── query_fund.php      # 公积金查询
+│   ├── submit_appointment.php    # 提交预约
+│   ├── admin_*.php         # 管理后台接口（20+个）
+│   └── ...
+├── config/
+│   └── database.php        # 数据库配置文件
+├── database/
+│   ├── init.sql            # 数据库初始化脚本
+│   └── migrate_add_cancelled.php  # 数据库迁移脚本
+├── css/
+│   ├── style.css           # 前台主样式（2100+行）
+│   ├── pages.css           # 登录/注册页样式
+│   └── admin.css           # 管理后台样式
+└── js/
+    ├── main.js             # 主脚本（登录状态检查、长辈模式、政策加载）
+    ├── login.js            # 登录逻辑（用户/管理员切换、验证码刷新）
+    ├── register.js         # 注册逻辑
+    ├── service.js          # 办事服务逻辑（分类切换、详情展示、工单提交）
+    ├── order.js            # 工单逻辑（工单列表、取消工单）
+    ├── tools.js            # 便民工具逻辑（进度查询、社保、公积金、预约）
+    ├── policy.js           # 政策逻辑（分类筛选、搜索、详情）
+    ├── feedback.js         # 反馈逻辑（提交咨询/建议/投诉）
+    └── admin.js            # 管理后台逻辑
+
+================================================================================
+二、核心功能模块说明
+================================================================================
+
+【1. 用户认证模块】
+- 用户登录：手机号/身份证号 + 密码登录
+- 管理员登录：账号 + 密码 + 图形验证码
+- 用户注册：手机号注册
+- 登录状态：通过PHP Session + localStorage双重维护
+- 相关文件：login.html, js/login.js, api/login.php, captcha.php
+
+【2. 办事服务模块】
+- 三大分类：个人办事、企业办事、民生服务
+- 服务内容：每个服务包含办理条件、所需材料、办理流程、办理时限
+- 在线申请：登录用户可直接提交工单
+- 数据来源：service_items表，按item_type字段分类
+- 相关文件：service.html, js/service.js, api/get_services.php
+
+【3. 工单管理模块】
+- 工单提交：用户在办事服务页面申请后自动创建工单
+- 工单状态：待处理(pending) → 处理中(processing) → 已完成(completed)
+                                                    → 已驳回(rejected)
+                                                    → 已取消(cancelled)
+- 取消工单：用户可取消"待处理"状态的工单
+- 进度查询：支持按工单号或事项名称关键词搜索，结果展示后续流程进度条
+- 相关文件：order.html, js/order.js, api/cancel_order.php, 
+           api/check_progress.php, api/get_orders.php
+
+【4. 政策查询模块】
+- 政策分类：涉农(agriculture)、文旅(tourism)、营商(business)、民生(livelihood)
+- 搜索功能：首页搜索 → search.php综合搜索（政策+服务）
+- 政策详情：点击查看完整政策内容
+- 相关文件：policy.html, js/policy.js, search.php
+
+【5. 互动反馈模块】
+- 反馈类型：咨询(consult)、建议(suggestion)、投诉(complaint)
+- 反馈提交：填写内容和联系方式后提交
+- 相关文件：feedback.html, js/feedback.js, api/submit_feedback.php
+
+【6. 便民辅助模块】
+- 错峰提醒：展示办事高峰期和推荐时间
+- 进度查询：输入关键词（工单号/事项名称）查询工单进度，
+           结果包含流程进度条和下一步提示
+- 社保查询：按身份证号查询社保缴纳情况
+- 公积金查询：按账号查询公积金信息
+- 预约服务：选择服务类型、日期、时间段进行线下预约
+- 常用电话：展示各部门联系方式
+- 办事指南下载：提供各类办事指南HTML文档下载
+- 相关文件：tools.html, js/tools.js
+
+【7. 管理后台模块】
+- 数据概览：用户数、工单数、服务数、满意度等统计
+- 用户管理：查看/删除用户
+- 政务事项管理：增删改查服务事项
+- 政策管理：发布/编辑/删除政策
+- 工单管理：查看工单列表，接受/完成/驳回工单
+- 反馈管理：查看反馈详情，回复用户反馈
+- 工作人员管理：添加/编辑/删除工作人员
+- 权限管理：角色权限配置
+- 相关文件：admin/index.html, js/admin.js, api/admin_*.php
+
+【8. 长辈模式】
+- 切换按钮位于页面右上角
+- 开启后全局字体放大、按钮变大、间距增加
+- 状态保存在localStorage，页面刷新后保持
+- 相关文件：js/main.js, css/style.css（elder-mode相关样式）
+
+================================================================================
+三、数据库设计说明
+================================================================================
+
+数据库名称：zkd_gov_service
+字符集：utf8mb4
+
+【数据表清单】
+
+1. users - 用户信息表
+   字段：id, real_name, phone, id_card, password(MD5), address, status
+
+2. staff - 政务工作人员表
+   字段：id, username, password(MD5), real_name, department, position, 
+        phone, role_id, status
+
+3. roles - 角色权限表
+   字段：id, role_name, permissions(JSON), description
+
+4. service_items - 政务事项清单表
+   字段：id, item_name, item_type(personal/enterprise/livelihood), 
+        category, description, conditions, materials, process, 
+        time_limit, department, status
+
+5. service_orders - 办事工单表
+   字段：id, order_number, user_id, item_id, item_name, materials, 
+        status(pending/processing/completed/rejected/cancelled), 
+        staff_id, submit_time, process_time, complete_time, 
+        estimated_time, remark
+
+6. policies - 政策资讯表
+   字段：id, title, category(agriculture/tourism/business/livelihood/other), 
+        summary, content, publish_date, department
+
+7. feedback - 反馈咨询表
+   字段：id, feedback_number, user_id, feedback_type, content, 
+        contact, status, reply, staff_id
+
+8. evaluations - 满意度评价表
+   字段：id, user_id, order_id, item_name, efficiency_score, 
+        attitude_score, overall_score, comment
+
+9. appointments - 预约记录表
+   字段：id, appointment_number, user_id, service_type, 
+        appointment_date, appointment_time, status
+
+10. system_logs - 系统日志表
+    字段：id, user_id, user_type, action, ip_address, created_at
+
+================================================================================
+四、API接口说明
+================================================================================
+
+【公开接口（无需登录）】
+- POST /api/login.php?type=user      用户登录
+- POST /api/login.php?type=admin     管理员登录（需验证码）
+- POST /api/register.php             用户注册
+- GET  /api/get_services.php         获取服务列表
+- GET  /api/get_service_detail.php   获取服务详情
+- GET  /api/get_policies.php         获取政策列表
+- GET  /api/get_policy_detail.php    获取政策详情
+- GET  /api/search_policies.php      搜索政策
+- GET  /api/check_progress.php       进度查询（支持keyword参数）
+
+【需登录接口】
+- POST /api/submit_order.php         提交工单
+- GET  /api/get_orders.php           获取我的工单
+- POST /api/cancel_order.php         取消工单
+- POST /api/submit_feedback.php      提交反馈
+- POST /api/submit_appointment.php   提交预约
+- POST /api/logout.php               退出登录
+
+【管理后台接口（需管理员登录）】
+- GET  /api/admin_get_orders.php     获取工单列表
+- POST /api/admin_process_order.php  处理工单（接受/完成/驳回）
+- GET  /api/admin_get_users.php      获取用户列表
+- GET  /api/admin_get_services.php   获取服务列表
+- GET  /api/admin_get_statistics.php 获取统计数据
+- 更多admin_*接口见api目录
+
+================================================================================
+五、技术特点说明
+================================================================================
+
+【前端技术】
+- 原生HTML5 + CSS3 + JavaScript（无框架依赖）
+- 响应式设计，支持PC和移动端
+- Fetch API异步数据交互
+- 长辈模式（大字体、大按钮）
+- 搜索结果区域卡片式展示（带底色）
+
+【后端技术】
+- PHP 7.0+
+- MySQL 5.7+ / 8.0
+- RESTful API设计
+- PHP Session会话管理
+- PDO预处理语句
+
+【安全特性】
+- 密码MD5加密存储
+- SQL注入防护（PDO预处理）
+- XSS攻击防护
+- 管理员登录验证码
+- Session权限验证
+
+================================================================================
+
+
+================================================================================

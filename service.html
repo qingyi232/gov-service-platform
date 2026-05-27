@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>办事服务 - 周口店镇政务服务便民平台</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>周口店镇政务服务便民平台</h1>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="service.html" class="active">办事服务</a></li>
+                    <li><a href="policy.html">政策查询</a></li>
+                    <li><a href="feedback.html">互动反馈</a></li>
+                    <li><a href="tools.html">便民辅助</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="login.html" class="btn-login">登录</a>
+                <a href="register.html" class="btn-register">注册</a>
+                <button id="elderModeBtn">长辈模式</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">首页</a> > <span>办事服务</span>
+            </div>
+
+            <h2>办事服务</h2>
+
+            <!-- 服务分类 -->
+            <div class="service-tabs">
+                <button class="tab-btn active" data-type="personal">个人办事</button>
+                <button class="tab-btn" data-type="enterprise">企业办事</button>
+                <button class="tab-btn" data-type="livelihood">民生服务</button>
+            </div>
+
+            <!-- 服务列表 -->
+            <div class="service-content">
+                <div class="service-list" id="serviceList">
+                    <!-- 动态加载服务项目 -->
+                </div>
+            </div>
+
+            <!-- 办事详情模态框 -->
+            <div id="serviceModal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h3 id="modalTitle"></h3>
+                    <div id="modalBody">
+                        <div class="service-detail">
+                            <h4>办理条件</h4>
+                            <p id="conditions"></p>
+                            
+                            <h4>所需材料</h4>
+                            <ul id="materials"></ul>
+                            
+                            <h4>办理流程</h4>
+                            <ol id="process"></ol>
+                            
+                            <h4>办理时限</h4>
+                            <p id="timeLimit"></p>
+                            
+                            <div class="action-buttons">
+                                <button class="btn-primary" id="applyBtn">立即申请</button>
+                                <button class="btn-secondary" onclick="window.location.href='order.html'">我的工单</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 工单提交表单模态框 -->
+            <div id="orderFormModal" class="modal">
+                <div class="modal-content">
+                    <span class="close" id="orderFormClose">&times;</span>
+                    <h3 id="orderFormTitle">提交工单</h3>
+                    <form id="orderSubmitForm" class="order-form">
+                        <input type="hidden" id="formServiceId" value="">
+                        <input type="hidden" id="formServiceName" value="">
+
+                        <div class="form-group">
+                            <label for="formContact">联系人 <span class="required">*</span></label>
+                            <input type="text" id="formContact" placeholder="请输入联系人姓名" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formPhone">联系电话 <span class="required">*</span></label>
+                            <input type="tel" id="formPhone" placeholder="请输入联系电话" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formAddress">联系地址</label>
+                            <input type="text" id="formAddress" placeholder="请输入联系地址">
+                        </div>
+
+                        <div class="form-group">
+                            <label>所需材料</label>
+                            <div id="formMaterialsList" class="materials-checklist"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formMaterialsText">材料补充说明</label>
+                            <textarea id="formMaterialsText" rows="3" placeholder="请补充材料相关信息，如已准备好的材料等"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formRemark">备注信息</label>
+                            <textarea id="formRemark" rows="3" placeholder="请输入备注信息（如特殊需求、补充说明等）"></textarea>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button type="submit" class="btn-primary">确认提交</button>
+                            <button type="button" class="btn-secondary" id="backToDetailBtn">返回详情</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 周口店镇政务服务便民平台 版权所有</p>
+        </div>
+    </footer>
+
+    <script src="js/voice.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/service.js"></script>
+</body>
+</html>

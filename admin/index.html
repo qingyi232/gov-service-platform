@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理后台 - 周口店镇政务服务便民平台</title>
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>管理后台</h2>
+            </div>
+            <nav class="admin-nav">
+                <ul>
+                    <li><a href="#dashboard" class="active">数据概览</a></li>
+                    <li><a href="#users">用户管理</a></li>
+                    <li><a href="#services">政务事项管理</a></li>
+                    <li><a href="#policies">政策管理</a></li>
+                    <li><a href="#orders">工单管理</a></li>
+                    <li><a href="#feedback">反馈管理</a></li>
+                    <li><a href="#staff">工作人员管理</a></li>
+                    <li><a href="#permissions">权限管理</a></li>
+                    <li><a href="#statistics">数据统计</a></li>
+                    <li><a href="#settings">系统设置</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <header class="admin-header">
+                <div class="header-left">
+                    <h3 id="pageTitle">数据概览</h3>
+                </div>
+                <div class="header-right">
+                    <span class="admin-name">管理员：<strong id="adminName"></strong></span>
+                    <button id="logoutBtn" class="btn-secondary">退出登录</button>
+                </div>
+            </header>
+
+            <div class="content-area" id="contentArea">
+                <!-- 数据概览 -->
+                <section id="dashboardSection">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h4>注册用户</h4>
+                            <p class="stat-number" id="totalUsers">0</p>
+                            <span class="stat-label">总用户数</span>
+                        </div>
+                        <div class="stat-card">
+                            <h4>待处理工单</h4>
+                            <p class="stat-number" id="pendingOrders">0</p>
+                            <span class="stat-label">需要处理</span>
+                        </div>
+                        <div class="stat-card">
+                            <h4>今日访问量</h4>
+                            <p class="stat-number" id="todayVisits">0</p>
+                            <span class="stat-label">访问次数</span>
+                        </div>
+                        <div class="stat-card">
+                            <h4>满意度</h4>
+                            <p class="stat-number" id="satisfaction">0%</p>
+                            <span class="stat-label">用户满意度</span>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <h4>本月办事量统计</h4>
+                            <div id="monthlyChart"></div>
+                        </div>
+                        <div class="chart-card">
+                            <h4>事项类型分布</h4>
+                            <div id="categoryChart"></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- 通用编辑模态框 -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">编辑</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- 表单内容将动态插入这里 -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeModal()">取消</button>
+                <button class="btn-save" onclick="saveModalData()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/admin.js"></script>
+    <script src="../js/admin-modal.js"></script>
+</body>
+</html>

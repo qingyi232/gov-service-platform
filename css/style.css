@@ -1,0 +1,2745 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f7fa;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 头部样式 */
+.header {
+    background: #ffffff;
+    color: #333;
+    padding: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border-bottom: 3px solid #c8232c;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.logo h1 {
+    font-size: 22px;
+    font-weight: bold;
+    color: #c8232c;
+}
+
+.nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav a {
+    color: #333;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3s;
+    padding: 5px 0;
+}
+
+.nav a:hover,
+.nav a.active {
+    color: #c8232c;
+    border-bottom: 2px solid #c8232c;
+}
+
+/* 用户操作按钮 */
+.user-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn-login {
+    padding: 8px 20px;
+    border: 1px solid #c8232c;
+    background: transparent;
+    color: #c8232c;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px;
+}
+
+.btn-login:hover {
+    background: #c8232c;
+    color: white;
+}
+
+.btn-register {
+    padding: 8px 20px;
+    border: none;
+    background: #c8232c;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px;
+}
+
+.btn-register:hover {
+    background: #a01d24;
+}
+
+#elderModeBtn {
+    background: transparent;
+    color: #666;
+    border: 1px solid #ddd;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+#elderModeBtn:hover {
+    background: #f5f5f5;
+    border-color: #999;
+}
+
+/* 主内容区 */
+.main-content {
+    min-height: calc(100vh - 250px);
+    padding: 30px 0 50px;
+    background: #f5f7fa;
+}
+
+.main-content h2 {
+    color: #333;
+    font-size: 28px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #c8232c;
+    display: inline-block;
+}
+
+/* Banner区域 */
+.banner {
+    background: linear-gradient(135deg, #c8232c 0%, #8b1a1f 100%);
+    color: white;
+    padding: 60px 0;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.banner h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.banner p {
+    font-size: 16px;
+    opacity: 0.95;
+}
+
+/* 快速入口 */
+.quick-access {
+    margin: 40px 0;
+}
+
+.quick-access h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+    color: #333;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.service-card {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    transition: all 0.3s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    cursor: pointer;
+    border: 1px solid #f0f0f0;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 16px rgba(200,35,44,0.15);
+    border-color: #c8232c;
+}
+
+.service-card .icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.service-card .icon svg {
+    width: 100%;
+    height: 100%;
+    fill: #c8232c;
+}
+
+.service-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.service-card p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* 搜索框 */
+.search-section {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.search-box {
+    display: flex;
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 15px 20px;
+    border: none;
+    font-size: 15px;
+    outline: none;
+}
+
+.search-box button {
+    padding: 15px 40px;
+    background: #c8232c;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background 0.3s;
+}
+
+.search-box button:hover {
+    background: #a01d24;
+}
+
+/* 政策资讯 */
+.policy-section {
+    margin: 40px 0;
+}
+
+.policy-section h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.policy-list {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.policy-item {
+    padding: 20px;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.3s;
+    cursor: pointer;
+}
+
+.policy-item:last-child {
+    border-bottom: none;
+}
+
+.policy-item:hover {
+    background: #fafafa;
+}
+
+.policy-item h3 {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.policy-item p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.policy-item .meta {
+    color: #999;
+    font-size: 13px;
+}
+
+/* 办事指南 */
+.guide-section {
+    margin: 40px 0;
+}
+
+.guide-section h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.guide-card {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-left: 4px solid #c8232c;
+    transition: all 0.3s;
+}
+
+.guide-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+.guide-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.guide-card p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.guide-card a {
+    color: #c8232c;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.guide-card a:hover {
+    text-decoration: underline;
+}
+
+/* 页脚 */
+.footer {
+    background: #2c3e50;
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+    margin-top: 60px;
+}
+
+.footer p {
+    margin: 5px 0;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .header .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+    
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .guide-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .banner h2 {
+        font-size: 24px;
+    }
+}
+
+/* 长辈模式样式 */
+body.elder-mode {
+    font-size: 18px;
+}
+
+body.elder-mode .service-card h3 {
+    font-size: 22px;
+}
+
+body.elder-mode .policy-item h3 {
+    font-size: 20px;
+}
+
+body.elder-mode button,
+body.elder-mode .btn-login,
+body.elder-mode .btn-register {
+    font-size: 18px;
+    padding: 12px 30px;
+}
+
+/* 快速入口网格 */
+.access-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.access-item {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    transition: all 0.3s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border: 1px solid #f0f0f0;
+}
+
+.access-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 16px rgba(200,35,44,0.15);
+    border-color: #c8232c;
+}
+
+.access-item a {
+    text-decoration: none;
+    color: #333;
+    display: block;
+}
+
+.access-item img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 15px;
+}
+
+.access-item h3 {
+    font-size: 18px;
+    color: #333;
+}
+
+/* 最新政策 */
+.latest-policy {
+    margin: 40px 0;
+}
+
+.latest-policy h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.latest-policy .policy-list {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+/* 办事指南项 */
+.guide-item {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-left: 4px solid #c8232c;
+    transition: all 0.3s;
+}
+
+.guide-item:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+.guide-item h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.guide-item p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.guide-item a {
+    color: #c8232c;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.guide-item a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==================== 便民辅助页面样式 ==================== */
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.tool-card {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border: 1px solid #e8e8e8;
+    transition: all 0.3s;
+}
+
+.tool-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    border-color: #c8232c;
+}
+
+.tool-card h3 {
+    color: #c8232c;
+    font-size: 20px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.tool-card > p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.tool-content {
+    margin-top: 15px;
+}
+
+.tool-content input[type="text"],
+.tool-content input[type="date"],
+.tool-content select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-bottom: 12px;
+    transition: border-color 0.3s;
+}
+
+.tool-content input:focus,
+.tool-content select:focus {
+    outline: none;
+    border-color: #c8232c;
+}
+
+.tool-content button {
+    width: 100%;
+    margin-top: 5px;
+}
+
+#peakTimeInfo {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 6px;
+    border-left: 4px solid #c8232c;
+}
+
+#peakTimeInfo p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.peak-time {
+    color: #c8232c;
+    font-weight: 500;
+    padding-left: 10px;
+}
+
+.recommend {
+    color: #28a745;
+    font-weight: 500;
+    margin-top: 12px !important;
+    padding: 10px;
+    background: #e8f5e9;
+    border-radius: 4px;
+}
+
+.contact-list {
+    list-style: none;
+    padding: 0;
+}
+
+.contact-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+}
+
+.contact-list li:last-child {
+    border-bottom: none;
+}
+
+.contact-list strong {
+    color: #333;
+    display: inline-block;
+    min-width: 100px;
+}
+
+.download-list {
+    list-style: none;
+    padding: 0;
+}
+
+.download-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.download-list li:last-child {
+    border-bottom: none;
+}
+
+.download-list a {
+    color: #c8232c;
+    text-decoration: none;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    transition: color 0.3s;
+}
+
+.download-list a:before {
+    content: "📄";
+    margin-right: 8px;
+    font-size: 16px;
+}
+
+.download-list a:hover {
+    color: #a01d24;
+    text-decoration: underline;
+}
+
+#progressResult,
+#socialSecurityResult,
+#fundResult {
+    margin-top: 15px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    font-size: 14px;
+    display: none;
+}
+
+#progressResult.show,
+#socialSecurityResult.show,
+#fundResult.show {
+    display: block;
+}
+
+/* ==================== 互动反馈页面样式 ==================== */
+.feedback-tabs {
+    display: flex;
+    gap: 15px;
+    margin: 30px 0 20px;
+    border-bottom: 2px solid #e8e8e8;
+}
+
+.feedback-tabs .tab-btn {
+    padding: 12px 30px;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: #666;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: -2px;
+}
+
+.feedback-tabs .tab-btn:hover {
+    color: #c8232c;
+}
+
+.feedback-tabs .tab-btn.active {
+    color: #c8232c;
+    border-bottom-color: #c8232c;
+    font-weight: 600;
+}
+
+.feedback-section {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin-bottom: 30px;
+}
+
+.feedback-section h3 {
+    color: #333;
+    font-size: 22px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.consult-options {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.consult-btn {
+    flex: 1;
+    padding: 15px;
+    background: #f8f9fa;
+    border: 2px solid #e8e8e8;
+    border-radius: 6px;
+    color: #333;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.consult-btn:hover {
+    background: #fff;
+    border-color: #c8232c;
+    color: #c8232c;
+}
+
+.consult-btn.active {
+    background: #c8232c;
+    border-color: #c8232c;
+    color: white;
+}
+
+.feedback-form {
+    max-width: 700px;
+}
+
+.feedback-form .form-group {
+    margin-bottom: 20px;
+}
+
+.feedback-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.feedback-form input[type="text"],
+.feedback-form select,
+.feedback-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.3s;
+}
+
+.feedback-form input:focus,
+.feedback-form select:focus,
+.feedback-form textarea:focus {
+    outline: none;
+    border-color: #c8232c;
+}
+
+.feedback-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.rating {
+    display: flex;
+    gap: 10px;
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.rating .star {
+    cursor: pointer;
+    color: #ddd;
+    transition: color 0.2s;
+}
+
+.rating .star:hover,
+.rating .star.active {
+    color: #ffc107;
+}
+
+.feedback-history {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin-top: 30px;
+}
+
+.feedback-history h3 {
+    color: #333;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.history-search {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.history-search input {
+    flex: 1;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.history-search button {
+    padding: 10px 30px;
+    background: #c8232c;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s;
+}
+
+.history-search button:hover {
+    background: #a01d24;
+}
+
+.history-list {
+    min-height: 100px;
+}
+
+.history-item {
+    padding: 15px;
+    border: 1px solid #e8e8e8;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    transition: all 0.3s;
+}
+
+.history-item:hover {
+    border-color: #c8232c;
+    box-shadow: 0 2px 8px rgba(200,35,44,0.1);
+}
+
+.history-item .item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.history-item .item-number {
+    color: #c8232c;
+    font-weight: 600;
+}
+
+.history-item .item-status {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    background: #e8f5e9;
+    color: #28a745;
+}
+
+.history-item .item-content {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ==================== 政策服务页面样式 ==================== */
+.policy-categories {
+    display: flex;
+    gap: 15px;
+    margin: 30px 0 20px;
+    flex-wrap: wrap;
+}
+
+.category-btn {
+    padding: 10px 25px;
+    background: white;
+    border: 2px solid #e8e8e8;
+    border-radius: 20px;
+    color: #666;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.category-btn:hover {
+    border-color: #c8232c;
+    color: #c8232c;
+}
+
+.category-btn.active {
+    background: #c8232c;
+    border-color: #c8232c;
+    color: white;
+}
+
+.policy-search {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0 30px;
+    max-width: 600px;
+}
+
+.policy-search input {
+    flex: 1;
+    padding: 12px 20px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.policy-search input:focus {
+    outline: none;
+    border-color: #c8232c;
+}
+
+.policy-search button {
+    padding: 12px 35px;
+    background: #c8232c;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s;
+}
+
+.policy-search button:hover {
+    background: #a01d24;
+}
+
+.policy-container {
+    min-height: 400px;
+}
+
+.policy-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.policy-card,
+.policy-item {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border: 1px solid #e8e8e8;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.policy-card:hover,
+.policy-item:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    border-color: #c8232c;
+    transform: translateY(-3px);
+}
+
+.policy-card h3,
+.policy-item h3 {
+    color: #333;
+    font-size: 18px;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.policy-card .policy-meta,
+.policy-item .policy-meta {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: #999;
+}
+
+.policy-card .policy-category,
+.policy-card .category-tag,
+.policy-item .policy-category {
+    color: #c8232c;
+    font-weight: 500;
+}
+
+.policy-card p,
+.policy-card .policy-summary,
+.policy-item .policy-summary {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.policy-card button,
+.policy-item .policy-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.policy-item .view-count {
+    color: #999;
+    font-size: 13px;
+}
+
+.policy-item .read-more {
+    color: #c8232c;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* 政策详情模态框 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    overflow: auto;
+}
+
+.modal-content {
+    background-color: white;
+    margin: 50px auto;
+    padding: 0;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 900px;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.modal .close {
+    color: #aaa;
+    float: right;
+    font-size: 32px;
+    font-weight: bold;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.modal .close:hover {
+    color: #c8232c;
+}
+
+.policy-detail {
+    padding: 30px 40px;
+}
+
+.policy-detail h3 {
+    color: #333;
+    font-size: 26px;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.policy-detail .policy-meta {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #f0f0f0;
+    color: #666;
+    font-size: 14px;
+}
+
+.policy-detail #policyContent {
+    color: #333;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.policy-actions {
+    display: flex;
+    gap: 15px;
+    padding-top: 20px;
+    border-top: 2px solid #f0f0f0;
+}
+
+.policy-actions button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-secondary {
+    background: #f8f9fa;
+    color: #333;
+    border: 1px solid #ddd;
+}
+
+.btn-secondary:hover {
+    background: #e8e8e8;
+}
+
+
+/* ==================== 响应式设计 ==================== */
+@media (max-width: 768px) {
+    /* 工具网格 */
+    .tools-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    /* 政策列表 */
+    .policy-items {
+        grid-template-columns: 1fr;
+    }
+    
+    /* 政策分类按钮 */
+    .policy-categories {
+        justify-content: center;
+    }
+    
+    .category-btn {
+        padding: 8px 20px;
+        font-size: 14px;
+    }
+    
+    /* 反馈标签 */
+    .feedback-tabs {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    
+    .feedback-tabs .tab-btn {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+    
+    /* 咨询选项 */
+    .consult-options {
+        flex-direction: column;
+    }
+    
+    /* 模态框 */
+    .modal-content {
+        width: 95%;
+        margin: 20px auto;
+    }
+    
+    .policy-detail {
+        padding: 20px;
+    }
+    
+    .policy-detail h3 {
+        font-size: 22px;
+    }
+    
+    /* 政策操作按钮 */
+    .policy-actions {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-content h2 {
+        font-size: 24px;
+    }
+    
+    .tool-card h3 {
+        font-size: 18px;
+    }
+    
+    .feedback-section h3 {
+        font-size: 20px;
+    }
+    
+    .policy-item h3 {
+        font-size: 16px;
+    }
+}
+
+/* ==================== 长辈模式样式增强 ==================== */
+body.elder-mode .tool-card h3 {
+    font-size: 24px;
+}
+
+body.elder-mode .tool-card > p {
+    font-size: 18px;
+}
+
+body.elder-mode .tool-content input,
+body.elder-mode .tool-content select {
+    font-size: 18px;
+    padding: 14px 16px;
+}
+
+body.elder-mode .feedback-section h3 {
+    font-size: 26px;
+}
+
+body.elder-mode .feedback-form label {
+    font-size: 18px;
+}
+
+body.elder-mode .feedback-form input,
+body.elder-mode .feedback-form select,
+body.elder-mode .feedback-form textarea {
+    font-size: 18px;
+    padding: 14px 16px;
+}
+
+body.elder-mode .rating {
+    font-size: 40px;
+}
+
+body.elder-mode .policy-card h3,
+body.elder-mode .policy-item h3 {
+    font-size: 22px;
+}
+
+body.elder-mode .policy-card p,
+body.elder-mode .policy-card .policy-summary,
+body.elder-mode .policy-item .policy-summary {
+    font-size: 18px;
+}
+
+body.elder-mode .category-btn {
+    font-size: 18px;
+    padding: 12px 30px;
+}
+
+/* ==================== 打印样式 ==================== */
+@media print {
+    .header,
+    .footer,
+    .user-actions,
+    .policy-search,
+    .policy-categories,
+    .policy-actions,
+    .feedback-tabs,
+    .tool-content button {
+        display: none;
+    }
+    
+    .main-content {
+        padding: 0;
+    }
+    
+    .policy-detail,
+    .feedback-section,
+    .tool-card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+}
+
+
+/* ==================== 页脚样式 ==================== */
+.footer {
+    background: #2c3e50;
+    color: white;
+    padding: 30px 0;
+    margin-top: 50px;
+    text-align: center;
+}
+
+.footer p {
+    margin: 8px 0;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.footer a {
+    color: white;
+    text-decoration: none;
+    transition: opacity 0.3s;
+}
+
+.footer a:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}
+
+/* 长辈模式下的页脚 */
+body.elder-mode .footer p {
+    font-size: 18px;
+}
+
+
+/* ==================== 办事服务页面样式 ==================== */
+.breadcrumb {
+    padding: 15px 0;
+    font-size: 14px;
+    color: #666;
+}
+
+.breadcrumb a {
+    color: #c8232c;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.service-tabs {
+    display: flex;
+    gap: 15px;
+    margin: 30px 0 20px;
+    border-bottom: 2px solid #e8e8e8;
+}
+
+.service-tabs .tab-btn {
+    padding: 12px 30px;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: #666;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: -2px;
+}
+
+.service-tabs .tab-btn:hover {
+    color: #c8232c;
+}
+
+.service-tabs .tab-btn.active {
+    color: #c8232c;
+    border-bottom-color: #c8232c;
+    font-weight: 600;
+}
+
+.service-content {
+    margin-top: 30px;
+}
+
+.service-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    min-height: 300px;
+}
+
+/* 办事服务模态框 */
+#serviceModal .modal-content {
+    max-width: 800px;
+}
+
+#serviceModal .modal-content h3 {
+    padding: 20px 30px;
+    margin: 0;
+    border-bottom: 2px solid #f0f0f0;
+    color: #333;
+    font-size: 22px;
+}
+
+#serviceModal .close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 28px;
+    color: #999;
+    cursor: pointer;
+    transition: color 0.3s;
+    float: none;
+    padding: 0;
+    line-height: 1;
+}
+
+#serviceModal .close:hover {
+    color: #c8232c;
+}
+
+#modalBody {
+    padding: 0;
+}
+
+.service-detail {
+    padding: 30px;
+}
+
+.service-detail h4 {
+    color: #333;
+    font-size: 16px;
+    margin: 20px 0 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #f0f0f0;
+    font-weight: 600;
+}
+
+.service-detail p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.service-detail ul,
+.service-detail ol {
+    padding-left: 20px;
+    margin: 10px 0;
+}
+
+.service-detail ul li,
+.service-detail ol li {
+    padding: 8px 0;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.service-detail ul {
+    list-style: none;
+}
+
+.service-detail ul li {
+    padding-left: 20px;
+    position: relative;
+}
+
+.service-detail ul li:before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #c8232c;
+    font-weight: bold;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 2px solid #f0f0f0;
+}
+
+.action-buttons button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+/* 长辈模式 - 办事服务 */
+body.elder-mode .service-tabs .tab-btn {
+    font-size: 18px;
+    padding: 14px 35px;
+}
+
+body.elder-mode .service-detail h4 {
+    font-size: 20px;
+}
+
+body.elder-mode .service-detail p,
+body.elder-mode .service-detail ul li,
+body.elder-mode .service-detail ol li {
+    font-size: 18px;
+}
+
+
+/* ==================== 我的工单页面样式 ==================== */
+.order-list {
+    margin-top: 30px;
+}
+
+.order-card {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border: 1px solid #e8e8e8;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+}
+
+.order-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    border-color: #c8232c;
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+    margin-bottom: 15px;
+}
+
+.order-number {
+    font-size: 16px;
+    color: #333;
+    font-weight: 600;
+}
+
+.order-number span {
+    color: #c8232c;
+    margin-left: 10px;
+}
+
+.order-status {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.order-status.pending {
+    background: #fff3e0;
+    color: #f57c00;
+}
+
+.order-status.processing {
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.order-status.completed {
+    background: #e8f5e9;
+    color: #388e3c;
+}
+
+.order-status.rejected {
+    background: #ffebee;
+    color: #d32f2f;
+}
+
+.order-status.cancelled {
+    background: #f5f5f5;
+    color: #9e9e9e;
+}
+
+.order-body {
+    padding: 15px 0;
+}
+
+.order-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.info-label {
+    color: #999;
+    font-size: 13px;
+}
+
+.info-value {
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.order-remark {
+    margin-top: 15px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border-left: 4px solid #c8232c;
+}
+
+.order-remark .info-label {
+    margin-bottom: 8px;
+    display: block;
+}
+
+.order-remark .info-value {
+    color: #666;
+    font-weight: normal;
+    line-height: 1.6;
+}
+
+.order-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 15px;
+    border-top: 1px solid #f0f0f0;
+    margin-top: 15px;
+}
+
+.order-footer button {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-detail {
+    background: #f5f5f5;
+    color: #333;
+}
+
+.btn-detail:hover {
+    background: #e8e8e8;
+}
+
+.btn-cancel {
+    background: #ffebee;
+    color: #d32f2f;
+}
+
+.btn-cancel:hover {
+    background: #ffcdd2;
+}
+
+/* 空状态 */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.empty-state svg {
+    width: 120px;
+    height: 120px;
+    fill: #ddd;
+    margin-bottom: 20px;
+}
+
+.empty-state h3 {
+    color: #999;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: #bbb;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.empty-state button {
+    padding: 12px 30px;
+    background: #c8232c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.empty-state button:hover {
+    background: #a01d24;
+}
+
+/* ==================== 工单详情页面样式 ==================== */
+.detail-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border: 1px solid #e8e8e8;
+    overflow: hidden;
+    margin-top: 30px;
+}
+
+.detail-header {
+    background: linear-gradient(135deg, #c8232c 0%, #a01d24 100%);
+    color: white;
+    padding: 30px;
+}
+
+.detail-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.detail-title h3 {
+    font-size: 22px;
+    margin: 0;
+    color: white;
+}
+
+.detail-title .order-status {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.detail-order-number {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-top: 8px;
+}
+
+.detail-section {
+    padding: 25px 30px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.detail-section:last-of-type {
+    border-bottom: none;
+}
+
+.detail-section h3 {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #c8232c;
+    display: inline-block;
+}
+
+.detail-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.detail-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.detail-label {
+    color: #999;
+    font-size: 13px;
+}
+
+.detail-value {
+    color: #333;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #e8e8e8;
+}
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 20px;
+    padding-left: 20px;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -26px;
+    top: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #e8e8e8;
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px #e8e8e8;
+}
+
+.timeline-item.done .timeline-dot {
+    background: #4caf50;
+    box-shadow: 0 0 0 2px #4caf50;
+}
+
+.timeline-item.active .timeline-dot {
+    background: #c8232c;
+    box-shadow: 0 0 0 2px #c8232c;
+    animation: pulse 1.5s infinite;
+}
+
+.timeline-item.rejected .timeline-dot {
+    background: #f44336;
+    box-shadow: 0 0 0 2px #f44336;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 2px #c8232c; }
+    50% { box-shadow: 0 0 0 6px rgba(200,35,44,0.2); }
+    100% { box-shadow: 0 0 0 2px #c8232c; }
+}
+
+.timeline-content {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+}
+
+.timeline-item.done .timeline-content {
+    color: #4caf50;
+}
+
+.timeline-item.active .timeline-content {
+    color: #c8232c;
+    font-weight: 600;
+}
+
+.materials-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+}
+
+.materials-list li {
+    padding: 10px 15px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #333;
+    border-left: 3px solid #c8232c;
+}
+
+.detail-remark {
+    padding: 15px;
+    background: #fff3e0;
+    border-radius: 6px;
+    border-left: 4px solid #ff9800;
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+}
+
+.detail-description {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.8;
+}
+
+.detail-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 25px 30px;
+    border-top: 2px solid #f0f0f0;
+}
+
+.btn-cancel-order {
+    padding: 10px 24px;
+    background: #ffebee;
+    color: #d32f2f;
+    border: 1px solid #ffcdd2;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-cancel-order:hover {
+    background: #ffcdd2;
+    border-color: #ef9a9a;
+}
+
+/* 长辈模式 */
+body.elder-mode .order-number {
+    font-size: 20px;
+}
+
+body.elder-mode .order-status {
+    font-size: 16px;
+    padding: 8px 20px;
+}
+
+body.elder-mode .info-label {
+    font-size: 16px;
+}
+
+body.elder-mode .info-value {
+    font-size: 18px;
+}
+
+body.elder-mode .order-footer button {
+    font-size: 18px;
+    padding: 12px 25px;
+}
+
+body.elder-mode .detail-title h3 {
+    font-size: 26px;
+}
+
+body.elder-mode .detail-label {
+    font-size: 16px;
+}
+
+body.elder-mode .detail-value {
+    font-size: 18px;
+}
+
+body.elder-mode .detail-section h3 {
+    font-size: 22px;
+}
+
+body.elder-mode .timeline-content {
+    font-size: 18px;
+}
+
+body.elder-mode .materials-list li {
+    font-size: 18px;
+}
+
+body.elder-mode .detail-actions button {
+    font-size: 18px;
+    padding: 14px 30px;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .order-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .order-info {
+        grid-template-columns: 1fr;
+    }
+    
+    .order-footer {
+        flex-direction: column;
+    }
+    
+    .order-footer button {
+        width: 100%;
+    }
+
+    .detail-header {
+        padding: 20px;
+    }
+
+    .detail-title {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .detail-section {
+        padding: 20px;
+    }
+
+    .detail-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .materials-list {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-actions {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .detail-actions button {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+
+/* ==================== 通用按钮样式 ==================== */
+.btn-primary {
+    padding: 10px 24px;
+    background: #c8232c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.btn-primary:hover {
+    background: #a01d24;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(200,35,44,0.3);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    padding: 10px 24px;
+    background: #f5f5f5;
+    color: #333;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.btn-secondary:hover {
+    background: #e8e8e8;
+    border-color: #c8232c;
+    color: #c8232c;
+}
+
+/* 政策卡片中的按钮 */
+.policy-card .btn-primary,
+.policy-item .btn-primary {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* 长辈模式按钮 */
+body.elder-mode .btn-primary,
+body.elder-mode .btn-secondary {
+    font-size: 18px;
+    padding: 14px 30px;
+}
+
+/* 搜索结果区域 */
+.search-results h3 {
+    color: #333;
+    margin: 20px 0 12px;
+    font-size: 16px;
+}
+
+.search-results .result-list {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 16px;
+    border: 1px solid #e9ecef;
+}
+
+.search-results .result-item {
+    background: #fff;
+    padding: 16px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    border-left: 4px solid #c8232c;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.search-results .result-item:last-child {
+    margin-bottom: 0;
+}
+
+.search-results .result-item h4 {
+    margin: 0 0 8px;
+}
+
+.search-results .result-item h4 a {
+    color: #c8232c;
+    text-decoration: none;
+}
+
+.search-results .result-item h4 a:hover {
+    text-decoration: underline;
+}
+
+.search-results .result-item p {
+    color: #666;
+    margin: 0 0 6px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.search-results .result-meta {
+    color: #999;
+    font-size: 13px;
+}
+
+/* 工单提交表单 */
+.order-form .form-group {
+    margin-bottom: 20px;
+}
+
+.order-form .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.order-form .form-group label .required {
+    color: #c8232c;
+}
+
+.order-form .form-group input[type="text"],
+.order-form .form-group input[type="tel"],
+.order-form .form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+.order-form .form-group input:focus,
+.order-form .form-group textarea:focus {
+    outline: none;
+    border-color: #c8232c;
+}
+
+.order-form .form-group textarea {
+    resize: vertical;
+    font-family: inherit;
+}
+
+.materials-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.material-check-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #f8f8f8;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.material-check-item:hover {
+    background: #f0f0f0;
+}
+
+.material-check-item input[type="checkbox"] {
+    accent-color: #c8232c;
+    width: 16px;
+    height: 16px;
+}
+
+/* ==================== 语音输入按钮 ==================== */
+.voice-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px 16px;
+    border: 2px solid #c8232c;
+    border-radius: 22px;
+    background: #c8232c;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s;
+    vertical-align: middle;
+    margin: 0 4px;
+    flex-shrink: 0;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    line-height: 1.4;
+}
+
+.voice-btn .voice-icon {
+    font-size: 16px;
+}
+
+.voice-btn .voice-label {
+    font-size: 14px;
+}
+
+.voice-btn:hover {
+    background: #a01d24;
+    border-color: #a01d24;
+    color: #fff;
+}
+
+.voice-btn.voice-active {
+    background: #d32f2f;
+    border-color: #d32f2f;
+    color: #fff;
+    animation: voice-pulse 1s ease-in-out infinite;
+}
+
+@keyframes voice-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(200, 35, 44, 0.5); }
+    50% { box-shadow: 0 0 0 12px rgba(200, 35, 44, 0); }
+}
+
+.input-voice-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.input-voice-wrap input {
+    flex: 1;
+    margin-bottom: 0 !important;
+}
+
+/* 搜索框中的语音按钮 */
+.search-box .voice-btn {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background: #c8232c;
+    color: #fff;
+    padding: 15px 16px;
+    font-size: 14px;
+}
+
+.search-box .voice-btn:hover {
+    background: #a01d24;
+}
+
+.search-box .voice-btn.voice-active {
+    background: #d32f2f;
+}
+
+/* 政策搜索中的语音按钮 */
+.policy-search .voice-btn {
+    border-radius: 22px;
+}
+
+/* 反馈搜索中的语音按钮 */
+.history-search .voice-btn {
+    border-radius: 22px;
+}
+
+/* ==================== 适老化/长辈模式 - 全面增强 ==================== */
+
+/* 基础字体与行距 */
+body.elder-mode {
+    font-size: 20px;
+    line-height: 1.9;
+    letter-spacing: 0.5px;
+}
+
+/* 头部导航放大 */
+body.elder-mode .logo h1 {
+    font-size: 26px;
+}
+
+body.elder-mode .nav a {
+    font-size: 20px;
+    padding: 8px 5px;
+}
+
+body.elder-mode .nav ul {
+    gap: 20px;
+}
+
+body.elder-mode #elderModeBtn {
+    font-size: 18px;
+    padding: 10px 20px;
+    background: #c8232c;
+    color: #fff;
+    border-color: #c8232c;
+    font-weight: bold;
+}
+
+/* Banner */
+body.elder-mode .banner h2 {
+    font-size: 38px;
+}
+
+body.elder-mode .banner p {
+    font-size: 22px;
+}
+
+body.elder-mode .banner {
+    padding: 70px 0;
+}
+
+/* 服务卡片 */
+body.elder-mode .service-card {
+    padding: 35px;
+}
+
+body.elder-mode .service-card .icon {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 20px;
+}
+
+body.elder-mode .service-card h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+body.elder-mode .service-card p {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* 搜索框 */
+body.elder-mode .search-box input {
+    font-size: 20px;
+    padding: 18px 24px;
+}
+
+body.elder-mode .search-box button,
+body.elder-mode .search-box .voice-btn {
+    font-size: 20px;
+    padding: 18px 30px;
+    min-width: 50px;
+}
+
+/* 全局按钮 */
+body.elder-mode button,
+body.elder-mode .btn-login,
+body.elder-mode .btn-register {
+    font-size: 20px;
+    padding: 14px 32px;
+    min-height: 48px;
+}
+
+body.elder-mode .btn-primary {
+    font-size: 20px;
+    padding: 16px 36px;
+}
+
+body.elder-mode .btn-secondary {
+    font-size: 20px;
+    padding: 16px 36px;
+}
+
+/* 全局输入框 */
+body.elder-mode input[type="text"],
+body.elder-mode input[type="tel"],
+body.elder-mode input[type="date"],
+body.elder-mode input[type="email"],
+body.elder-mode input[type="password"],
+body.elder-mode textarea,
+body.elder-mode select {
+    font-size: 20px !important;
+    padding: 14px 18px !important;
+    min-height: 48px;
+}
+
+/* 政策区域 */
+body.elder-mode .policy-item h3,
+body.elder-mode .policy-card h3 {
+    font-size: 24px;
+}
+
+body.elder-mode .policy-item p,
+body.elder-mode .policy-card p,
+body.elder-mode .policy-item .policy-summary,
+body.elder-mode .policy-card .policy-summary {
+    font-size: 18px;
+}
+
+body.elder-mode .policy-item .meta,
+body.elder-mode .policy-card .policy-meta {
+    font-size: 16px;
+}
+
+body.elder-mode .policy-search input {
+    font-size: 20px;
+    padding: 14px 24px;
+}
+
+body.elder-mode .policy-search button {
+    font-size: 20px;
+    padding: 14px 40px;
+}
+
+body.elder-mode .category-btn {
+    font-size: 20px;
+    padding: 14px 32px;
+}
+
+/* 政策详情模态框 */
+body.elder-mode .policy-detail h3 {
+    font-size: 30px;
+}
+
+body.elder-mode .policy-detail .policy-meta {
+    font-size: 18px;
+}
+
+body.elder-mode .policy-detail #policyContent {
+    font-size: 20px;
+    line-height: 2;
+}
+
+/* 便民辅助页 */
+body.elder-mode .tool-card {
+    padding: 30px;
+}
+
+body.elder-mode .tool-card h3 {
+    font-size: 26px;
+}
+
+body.elder-mode .tool-card > p {
+    font-size: 20px;
+}
+
+body.elder-mode .tool-content input,
+body.elder-mode .tool-content select {
+    font-size: 20px;
+    padding: 14px 18px;
+}
+
+body.elder-mode .contact-list li {
+    font-size: 18px;
+    padding: 14px 0;
+}
+
+body.elder-mode .contact-list strong {
+    min-width: 130px;
+}
+
+body.elder-mode .download-list a {
+    font-size: 18px;
+    padding: 8px 0;
+}
+
+body.elder-mode #peakTimeInfo p {
+    font-size: 18px;
+}
+
+body.elder-mode .peak-time {
+    font-size: 20px;
+}
+
+body.elder-mode .recommend {
+    font-size: 18px;
+}
+
+/* 互动反馈页 */
+body.elder-mode .feedback-tabs .tab-btn {
+    font-size: 20px;
+    padding: 14px 35px;
+}
+
+body.elder-mode .feedback-section h3 {
+    font-size: 28px;
+}
+
+body.elder-mode .consult-btn {
+    font-size: 20px;
+    padding: 18px;
+}
+
+body.elder-mode .feedback-form label {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+body.elder-mode .feedback-form input,
+body.elder-mode .feedback-form select,
+body.elder-mode .feedback-form textarea {
+    font-size: 20px;
+    padding: 14px 18px;
+}
+
+body.elder-mode .rating {
+    font-size: 48px;
+    gap: 14px;
+}
+
+body.elder-mode .history-search input {
+    font-size: 20px;
+    padding: 14px 18px;
+}
+
+body.elder-mode .history-search button {
+    font-size: 20px;
+    padding: 14px 35px;
+}
+
+body.elder-mode .history-item .item-content {
+    font-size: 18px;
+}
+
+/* 办事服务页 */
+body.elder-mode .breadcrumb {
+    font-size: 18px;
+}
+
+body.elder-mode .service-tabs .tab-btn {
+    font-size: 20px;
+    padding: 16px 38px;
+}
+
+body.elder-mode .service-detail h4 {
+    font-size: 22px;
+}
+
+body.elder-mode .service-detail p,
+body.elder-mode .service-detail ul li,
+body.elder-mode .service-detail ol li {
+    font-size: 20px;
+}
+
+/* 工单页 */
+body.elder-mode .order-number {
+    font-size: 22px;
+}
+
+body.elder-mode .order-status {
+    font-size: 18px;
+    padding: 8px 22px;
+}
+
+body.elder-mode .info-label {
+    font-size: 18px;
+}
+
+body.elder-mode .info-value {
+    font-size: 20px;
+}
+
+body.elder-mode .order-footer button {
+    font-size: 20px;
+    padding: 14px 28px;
+}
+
+/* 工单详情 */
+body.elder-mode .detail-title h3 {
+    font-size: 28px;
+}
+
+body.elder-mode .detail-label {
+    font-size: 18px;
+}
+
+body.elder-mode .detail-value {
+    font-size: 20px;
+}
+
+body.elder-mode .detail-section h3 {
+    font-size: 24px;
+}
+
+body.elder-mode .timeline-content {
+    font-size: 20px;
+}
+
+body.elder-mode .materials-list li {
+    font-size: 20px;
+    padding: 14px 18px;
+}
+
+body.elder-mode .detail-actions button {
+    font-size: 20px;
+    padding: 16px 34px;
+}
+
+/* 高对比度色彩 */
+body.elder-mode,
+body.elder-mode p,
+body.elder-mode span,
+body.elder-mode li {
+    color: #1a1a1a;
+}
+
+body.elder-mode a {
+    color: #b71c1c;
+    text-decoration: underline;
+}
+
+body.elder-mode .nav a {
+    text-decoration: none;
+    font-weight: 600;
+}
+
+body.elder-mode .nav a:hover,
+body.elder-mode .nav a.active {
+    color: #b71c1c;
+    border-bottom-width: 3px;
+}
+
+/* 增强焦点可见性 */
+body.elder-mode input:focus,
+body.elder-mode select:focus,
+body.elder-mode textarea:focus,
+body.elder-mode button:focus {
+    outline: 3px solid #c8232c !important;
+    outline-offset: 2px;
+}
+
+/* 办事指南 */
+body.elder-mode .guide-card h3 {
+    font-size: 22px;
+}
+
+body.elder-mode .guide-card p {
+    font-size: 18px;
+}
+
+body.elder-mode .guide-card a {
+    font-size: 18px;
+}
+
+/* 页脚 */
+body.elder-mode .footer p {
+    font-size: 20px;
+}
+
+body.elder-mode .footer {
+    padding: 40px 0;
+}
+
+/* 语音按钮在长辈模式下放大 */
+body.elder-mode .voice-btn {
+    font-size: 18px;
+    padding: 12px 22px;
+    border-width: 3px;
+}
+
+body.elder-mode .voice-btn .voice-icon {
+    font-size: 22px;
+}
+
+body.elder-mode .voice-btn .voice-label {
+    font-size: 18px;
+}
+
+body.elder-mode .search-box .voice-btn {
+    padding: 18px 22px;
+    font-size: 20px;
+}
+
+/* 模态框在长辈模式放大 */
+body.elder-mode .modal-content {
+    max-width: 960px;
+}
+
+body.elder-mode .modal .close {
+    font-size: 42px;
+    padding: 15px 25px;
+}
+
+/* 长辈模式表单标签加粗 */
+body.elder-mode .order-form .form-group label {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+body.elder-mode .material-check-item {
+    font-size: 18px;
+    padding: 12px 16px;
+}
+
+body.elder-mode .material-check-item input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+}
+
+/* 搜索结果长辈模式 */
+body.elder-mode .search-results h3 {
+    font-size: 22px;
+}
+
+body.elder-mode .search-results .result-item h4 a {
+    font-size: 20px;
+}
+
+body.elder-mode .search-results .result-item p {
+    font-size: 18px;
+}
+
+/* 空状态长辈模式 */
+body.elder-mode .empty-state h3 {
+    font-size: 24px;
+}
+
+body.elder-mode .empty-state p {
+    font-size: 20px;
+}
+
+body.elder-mode .empty-state button {
+    font-size: 20px;
+    padding: 16px 40px;
+}

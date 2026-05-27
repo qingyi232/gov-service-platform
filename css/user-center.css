@@ -1,0 +1,353 @@
+/* 个人中心布局 */
+.uc-layout {
+    display: flex;
+    gap: 24px;
+    min-height: 600px;
+}
+
+.uc-sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.uc-profile {
+    padding: 30px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #c8232c 0%, #e74c3c 100%);
+    color: #fff;
+}
+
+.uc-avatar {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 12px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.uc-avatar svg {
+    width: 40px;
+    height: 40px;
+    color: #fff;
+}
+
+.uc-profile h3 {
+    margin: 0 0 4px;
+    font-size: 18px;
+}
+
+.uc-profile p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+.uc-verify-badge {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 2px 10px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.uc-nav {
+    padding: 10px 0;
+}
+
+.uc-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    color: #555;
+    text-decoration: none;
+    font-size: 15px;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+}
+
+.uc-nav-item:hover {
+    background: #fef2f2;
+    color: #c8232c;
+}
+
+.uc-nav-item.active {
+    background: #fef2f2;
+    color: #c8232c;
+    border-left-color: #c8232c;
+    font-weight: 600;
+}
+
+/* 右侧内容区 */
+.uc-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.uc-section {
+    display: none;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 24px;
+}
+
+.uc-section.active {
+    display: block;
+}
+
+.uc-section h2 {
+    margin: 0 0 20px;
+    font-size: 20px;
+    color: #333;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #c8232c;
+}
+
+.uc-loading {
+    text-align: center;
+    color: #999;
+    padding: 40px 0;
+}
+
+/* 空状态 */
+.uc-empty {
+    text-align: center;
+    padding: 50px 20px;
+    color: #999;
+}
+
+.uc-empty svg {
+    width: 60px;
+    height: 60px;
+    color: #ddd;
+    margin-bottom: 12px;
+}
+
+.uc-empty p {
+    margin: 0 0 16px;
+    font-size: 15px;
+}
+
+.uc-empty a {
+    color: #c8232c;
+    text-decoration: none;
+}
+
+/* 卡片列表 */
+.uc-card {
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    transition: box-shadow 0.2s;
+}
+
+.uc-card:hover {
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.uc-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.uc-card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+.uc-card-status {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.uc-card-status.pending { background: #fff3e0; color: #e65100; }
+.uc-card-status.processing { background: #e3f2fd; color: #1565c0; }
+.uc-card-status.confirmed { background: #e3f2fd; color: #1565c0; }
+.uc-card-status.completed { background: #e8f5e9; color: #2e7d32; }
+.uc-card-status.rejected { background: #ffebee; color: #c62828; }
+.uc-card-status.cancelled { background: #f5f5f5; color: #757575; }
+
+.uc-card-info {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: #666;
+}
+
+.uc-card-info span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.uc-card-actions {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #f0f0f0;
+    display: flex;
+    gap: 10px;
+}
+
+.uc-card-actions button,
+.uc-card-actions a {
+    padding: 6px 16px;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+}
+
+.uc-btn-primary {
+    background: #c8232c;
+    color: #fff;
+}
+
+.uc-btn-primary:hover {
+    background: #a81d24;
+}
+
+.uc-btn-secondary {
+    background: #f5f5f5;
+    color: #555;
+    border: 1px solid #ddd !important;
+}
+
+.uc-btn-secondary:hover {
+    background: #eee;
+}
+
+/* 实名认证 */
+.uc-verify-form {
+    max-width: 500px;
+}
+
+.uc-verify-form .form-group {
+    margin-bottom: 20px;
+}
+
+.uc-verify-form .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.uc-verify-form .form-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.uc-verify-form .form-group input:focus {
+    outline: none;
+    border-color: #c8232c;
+}
+
+.uc-verify-form .form-group input:disabled {
+    background: #f8f8f8;
+    color: #666;
+}
+
+.uc-verify-status {
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.uc-verify-status.verified {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.uc-verify-status.unverified {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+/* 评价星级 */
+.uc-stars {
+    color: #ff9800;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+/* 通知卡片 */
+.uc-notice-card {
+    padding: 16px 20px;
+    border-left: 3px solid #c8232c;
+    background: #fafafa;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 12px;
+}
+
+.uc-notice-card h4 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    color: #333;
+}
+
+.uc-notice-card p {
+    margin: 0 0 6px;
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+}
+
+.uc-notice-card .notice-time {
+    font-size: 12px;
+    color: #999;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .uc-layout {
+        flex-direction: column;
+    }
+
+    .uc-sidebar {
+        width: 100%;
+    }
+
+    .uc-nav {
+        display: flex;
+        overflow-x: auto;
+        padding: 0;
+    }
+
+    .uc-nav-item {
+        white-space: nowrap;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+
+    .uc-nav-item.active {
+        border-left-color: transparent;
+        border-bottom-color: #c8232c;
+    }
+}

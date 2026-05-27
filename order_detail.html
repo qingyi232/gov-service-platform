@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工单详情 - 周口店镇政务服务便民平台</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>周口店镇政务服务便民平台</h1>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="service.html">办事服务</a></li>
+                    <li><a href="policy.html">政策查询</a></li>
+                    <li><a href="feedback.html">互动反馈</a></li>
+                    <li><a href="tools.html">便民辅助</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="login.html" class="btn-login">登录</a>
+                <a href="register.html" class="btn-register">注册</a>
+                <button id="elderModeBtn">长辈模式</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">首页</a> > <a href="order.html">我的工单</a> > <span>工单详情</span>
+            </div>
+
+            <h2>工单详情</h2>
+
+            <div id="orderDetail">
+                <p style="text-align:center;padding:60px 0;color:#999;">加载中...</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 周口店镇政务服务便民平台 版权所有</p>
+            <p>联系电话：010-XXXXXXXX | 地址：北京市房山区周口店镇</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const userInfo = localStorage.getItem('userInfo');
+        if (!userInfo) {
+            alert('请先登录');
+            window.location.href = 'login.html';
+            return;
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const orderNumber = params.get('order_number');
+        if (!orderNumber) {
+            document.getElementById('orderDetail').innerHTML = '<p style="text-align:center;color:#f44336;padding:60px 0;">参数错误：缺少工单号</p>';
+            return;
+        }
+
+        loadOrderDetail(orderNumber);
+    });
+
+    function loadOrderDetail(orderNumber) {
+        const container = document.getElementById('orderDetail');
+
+        fetch('api/get_order_detail.php?order_number=' + encodeURIComponent(orderNumber))
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    renderDetail(data.data.order);
+                } else {
+                    container.innerHTML = '<p style="text-align:center;color:#f44336;padding:60px 0;">' + (data.message || '加载失败') + '</p>';
+                }
+            })
+            .catch(function() {
+                container.innerHTML = '<p style="text-align:center;color:#f44336;padding:60px 0;">网络错误，请稍后重试</p>';
+            });
+    }
+
+    function renderDetail(order) {
+        const container = document.getElementById('orderDetail');
+        const statusMap = {
+            'pending': '待处理',
+            'processing': '处理中',
+            'completed': '已完成',
+            'rejected': '已驳回',
+            'cancelled': '已取消'
+        };
+        const statusText = statusMap[order.status] || '未知';
+
+        let materials = [];
+        try { materials = JSON.parse(order.materials || '[]'); } catch(e) {}
+        let requiredMaterials = [];
+        try { requiredMaterials = JSON.parse(order.required_materials || '[]'); } catch(e) {}
+        let process = [];
+        try { process = JSON.parse(order.process || '[]'); } catch(e) {}
+
+        let timelineHtml = '';
+        if (process.length > 0) {
+            timelineHtml = '<div class="detail-section"><h3>办理流程</h3><div class="timeline">';
+            process.forEach(function(step, idx) {
+                let stepStatus = 'pending';
+                if (order.status === 'completed' || order.status === 'cancelled') {
+                    stepStatus = 'done';
+                } else if (order.status === 'processing') {
+                    stepStatus = idx === 0 ? 'done' : (idx === 1 ? 'active' : 'pending');
+                } else if (order.status === 'pending') {
+                    stepStatus = idx === 0 ? 'active' : 'pending';
+                } else if (order.status === 'rejected') {
+                    stepStatus = 'rejected';
+                }
+                timelineHtml += '<div class="timeline-item ' + stepStatus + '">' +
+                    '<div class="timeline-dot"></div>' +
+                    '<div class="timeline-content">' + step + '</div>' +
+                    '</div>';
+            });
+            timelineHtml += '</div></div>';
+        }
+
+        let materialsHtml = '';
+        if (materials.length > 0) {
+            materialsHtml = '<div class="detail-section"><h3>已提交材料</h3><ul class="materials-list">';
+            materials.forEach(function(m) {
+                materialsHtml += '<li>' + m + '</li>';
+            });
+            materialsHtml += '</ul></div>';
+        }
+
+        let requiredHtml = '';
+        if (requiredMaterials.length > 0) {
+            requiredHtml = '<div class="detail-section"><h3>所需材料</h3><ul class="materials-list">';
+            requiredMaterials.forEach(function(m) {
+                requiredHtml += '<li>' + m + '</li>';
+            });
+            requiredHtml += '</ul></div>';
+        }
+
+        var submittedMaterialsHtml = '';
+        if (typeof order.materials === 'string' && order.materials && order.materials !== '待上传') {
+            try {
+                var parsed = JSON.parse(order.materials);
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                    submittedMaterialsHtml = '<div class="detail-section"><h3>已提交材料</h3><ul class="materials-list">';
+                    parsed.forEach(function(m) { submittedMaterialsHtml += '<li>' + m + '</li>'; });
+                    submittedMaterialsHtml += '</ul></div>';
+                }
+            } catch(e) {
+                submittedMaterialsHtml = '<div class="detail-section"><h3>已提交材料</h3><div class="detail-remark">' + order.materials + '</div></div>';
+            }
+        }
+
+        var conditionsHtml = '';
+        if (order.conditions) {
+            conditionsHtml = '<div class="detail-section"><h3>办理条件</h3><div class="detail-remark">' + order.conditions + '</div></div>';
+        }
+
+        container.innerHTML =
+            '<div class="detail-card">' +
+                '<div class="detail-header">' +
+                    '<div class="detail-title">' +
+                        '<h3>' + (order.item_name || '未知事项') + '</h3>' +
+                        '<span class="order-status ' + order.status + '">' + statusText + '</span>' +
+                    '</div>' +
+                    '<div class="detail-order-number">工单号：' + order.order_number + '</div>' +
+                '</div>' +
+
+                '<div class="detail-section"><h3>基本信息</h3>' +
+                    '<div class="detail-info-grid">' +
+                        '<div class="detail-info-item"><span class="detail-label">办理事项</span><span class="detail-value">' + (order.item_name || '-') + '</span></div>' +
+                        '<div class="detail-info-item"><span class="detail-label">提交时间</span><span class="detail-value">' + (order.submit_time || '-') + '</span></div>' +
+                        '<div class="detail-info-item"><span class="detail-label">预计完成</span><span class="detail-value">' + (order.estimated_time || '待确定') + '</span></div>' +
+                        '<div class="detail-info-item"><span class="detail-label">办理部门</span><span class="detail-value">' + (order.department || '-') + '</span></div>' +
+                        '<div class="detail-info-item"><span class="detail-label">办理时限</span><span class="detail-value">' + (order.time_limit || '-') + '</span></div>' +
+                        (order.staff_name ? '<div class="detail-info-item"><span class="detail-label">经办人员</span><span class="detail-value">' + order.staff_name + '</span></div>' : '') +
+                        (order.staff_phone ? '<div class="detail-info-item"><span class="detail-label">经办人电话</span><span class="detail-value">' + order.staff_phone + '</span></div>' : '') +
+                        (order.process_time ? '<div class="detail-info-item"><span class="detail-label">受理时间</span><span class="detail-value">' + order.process_time + '</span></div>' : '') +
+                        (order.complete_time ? '<div class="detail-info-item"><span class="detail-label">办结时间</span><span class="detail-value">' + order.complete_time + '</span></div>' : '') +
+                    '</div>' +
+                '</div>' +
+
+                (order.description ? '<div class="detail-section"><h3>事项说明</h3><div class="detail-description">' + order.description + '</div></div>' : '') +
+                conditionsHtml +
+                timelineHtml +
+                requiredHtml +
+                submittedMaterialsHtml +
+
+                (order.remark ? '<div class="detail-section"><h3>申请信息</h3><div class="detail-remark">' + order.remark + '</div></div>' : '') +
+
+                '<div class="detail-actions">' +
+                    '<button class="btn-secondary" onclick="window.location.href=\'order.html\'">返回工单列表</button>' +
+                    (order.status === 'pending' ? '<button class="btn-cancel-order" onclick="cancelOrder(\'' + order.order_number + '\')">取消工单</button>' : '') +
+                '</div>' +
+            '</div>';
+    }
+
+    function cancelOrder(orderNumber) {
+        if (!confirm('确定要取消这个工单吗？取消后不可恢复。')) return;
+
+        var formData = new FormData();
+        formData.append('order_number', orderNumber);
+
+        fetch('api/cancel_order.php', { method: 'POST', body: formData })
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                if (data.success) {
+                    alert('工单已成功取消');
+                    loadOrderDetail(orderNumber);
+                } else {
+                    alert(data.message || '取消失败，请稍后重试');
+                }
+            })
+            .catch(function() { alert('网络错误，请稍后重试'); });
+    }
+    </script>
+</body>
+</html>

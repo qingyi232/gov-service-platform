@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>便民辅助 - 周口店镇政务服务便民平台</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>周口店镇政务服务便民平台</h1>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="service.html">办事服务</a></li>
+                    <li><a href="policy.html">政策查询</a></li>
+                    <li><a href="feedback.html">互动反馈</a></li>
+                    <li><a href="tools.html" class="active">便民辅助</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="login.html" class="btn-login">登录</a>
+                <a href="register.html" class="btn-register">注册</a>
+                <button id="elderModeBtn">长辈模式</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <h2>便民辅助工具</h2>
+
+            <div class="tools-grid">
+                <!-- 错峰提醒 -->
+                <div class="tool-card">
+                    <h3>错峰提醒</h3>
+                    <p>查看办事高峰期，合理安排时间</p>
+                    <div class="tool-content">
+                        <div id="peakTimeInfo">
+                            <p><strong>今日办事高峰期：</strong></p>
+                            <p class="peak-time">上午 9:00-11:00</p>
+                            <p class="peak-time">下午 14:00-16:00</p>
+                            <p class="recommend">建议办事时间：上午 8:00-9:00 或 下午 16:00-17:00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 进度查询 -->
+                <div class="tool-card">
+                    <h3>进度查询</h3>
+                    <p>输入关键词查询办事进度</p>
+                    <div class="tool-content">
+                        <div class="input-voice-wrap">
+                            <input type="text" id="progressKeyword" placeholder="请输入关键词（工单号/事项名称）">
+                            <span id="voiceProgressWrap"></span>
+                        </div>
+                        <button class="btn-primary" id="checkProgressBtn">查询进度</button>
+                        <div id="progressResult"></div>
+                    </div>
+                </div>
+
+                <!-- 社保查询 -->
+                <div class="tool-card">
+                    <h3>社保查询</h3>
+                    <p>查询个人社保缴纳情况</p>
+                    <div class="tool-content">
+                        <div class="input-voice-wrap">
+                            <input type="text" id="idCard" placeholder="请输入身份证号">
+                            <span id="voiceIdCardWrap"></span>
+                        </div>
+                        <button class="btn-primary" id="socialSecurityBtn">查询社保</button>
+                        <div id="socialSecurityResult"></div>
+                    </div>
+                </div>
+
+                <!-- 公积金查询 -->
+                <div class="tool-card">
+                    <h3>公积金查询</h3>
+                    <p>查询个人公积金账户信息</p>
+                    <div class="tool-content">
+                        <div class="input-voice-wrap">
+                            <input type="text" id="fundAccount" placeholder="请输入公积金账号">
+                            <span id="voiceFundWrap"></span>
+                        </div>
+                        <button class="btn-primary" id="fundQueryBtn">查询公积金</button>
+                        <div id="fundResult"></div>
+                    </div>
+                </div>
+
+                <!-- 预约服务 -->
+                <div class="tool-card">
+                    <h3>预约服务</h3>
+                    <p>预约线下办事时间</p>
+                    <div class="tool-content">
+                        <select id="serviceType">
+                            <option value="">请选择服务类型</option>
+                            <option value="personal">个人业务</option>
+                            <option value="enterprise">企业业务</option>
+                            <option value="consult">咨询服务</option>
+                        </select>
+                        <input type="date" id="appointmentDate">
+                        <select id="appointmentTime">
+                            <option value="">请选择时间段</option>
+                            <option value="morning">上午 8:00-12:00</option>
+                            <option value="afternoon">下午 14:00-18:00</option>
+                        </select>
+                        <button class="btn-primary" id="appointmentBtn">立即预约</button>
+                    </div>
+                </div>
+
+                <!-- 常用电话 -->
+                <div class="tool-card">
+                    <h3>常用电话</h3>
+                    <p>周口店镇政务服务联系方式</p>
+                    <div class="tool-content">
+                        <ul class="contact-list">
+                            <li><strong>镇政府总机：</strong>010-XXXXXXXX</li>
+                            <li><strong>社保咨询：</strong>010-XXXXXXXX</li>
+                            <li><strong>工商咨询：</strong>010-XXXXXXXX</li>
+                            <li><strong>民政服务：</strong>010-XXXXXXXX</li>
+                            <li><strong>应急热线：</strong>010-XXXXXXXX</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 办事指南下载 -->
+                <div class="tool-card">
+                    <h3>办事指南下载</h3>
+                    <p>下载常用办事指南文档</p>
+                    <div class="tool-content">
+                        <ul class="download-list">
+                            <li><a href="javascript:void(0)" onclick="downloadGuide('personal')">个人办事指南.pdf</a></li>
+                            <li><a href="javascript:void(0)" onclick="downloadGuide('enterprise')">企业办事指南.pdf</a></li>
+                            <li><a href="javascript:void(0)" onclick="downloadGuide('agriculture')">涉农补贴申请指南.pdf</a></li>
+                            <li><a href="javascript:void(0)" onclick="downloadGuide('business')">工商登记指南.pdf</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 周口店镇政务服务便民平台 版权所有</p>
+        </div>
+    </footer>
+
+    <script src="js/voice.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/tools.js"></script>
+    <script>
+    (function() {
+        var configs = [
+            { inputId: 'progressKeyword', wrapId: 'voiceProgressWrap', btnId: 'checkProgressBtn' },
+            { inputId: 'idCard', wrapId: 'voiceIdCardWrap', btnId: 'socialSecurityBtn' },
+            { inputId: 'fundAccount', wrapId: 'voiceFundWrap', btnId: 'fundQueryBtn' }
+        ];
+        configs.forEach(function(c) {
+            var input = document.getElementById(c.inputId);
+            var wrap = document.getElementById(c.wrapId);
+            if (input && wrap && window.createVoiceButton) {
+                wrap.appendChild(window.createVoiceButton(input, function() {
+                    document.getElementById(c.btnId).click();
+                }));
+            }
+        });
+    })();
+    </script>
+    <script>
+    // 下载办事指南
+    function downloadGuide(type) {
+        const guides = {
+            'personal': { title: '个人办事指南', content: '<h2>一、常见个人办事事项</h2><ol><li>生育登记</li><li>老年人优待证办理</li><li>医保报销</li><li>户籍迁移办理</li></ol><h2>二、办理流程</h2><ol><li>准备相关材料</li><li>前往镇政府办事大厅</li><li>提交材料审核</li><li>等待审批结果</li><li>领取证件或文件</li></ol>' },
+            'enterprise': { title: '企业办事指南', content: '<h2>一、企业注册登记</h2><ol><li>企业名称预先核准</li><li>提交注册材料</li><li>领取营业执照</li><li>刻制公章</li><li>税务登记</li></ol>' },
+            'agriculture': { title: '涉农补贴申请指南', content: '<h2>一、补贴类型</h2><ul><li>粮食直补</li><li>农机购置补贴</li><li>种植补贴</li><li>养殖补贴</li></ul><h2>二、申请流程</h2><ol><li>填写申请表</li><li>提交相关证明材料</li><li>村委会初审</li><li>镇政府审核</li><li>公示无异议后发放</li></ol>' },
+            'business': { title: '工商登记指南', content: '<h2>一、个体工商户注册</h2><ol><li>准备身份证及复印件</li><li>准备经营场所证明</li><li>填写登记申请书</li><li>提交审核</li><li>领取营业执照</li></ol><h2>二、办理时限</h2><p>材料齐全的情况下，3个工作日内办结。</p>' }
+        };
+        const guide = guides[type];
+        if (!guide) { alert('指南文件不存在'); return; }
+        const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${guide.title}</title><style>body{font-family:"Microsoft YaHei";line-height:1.8;max-width:800px;margin:40px auto;padding:20px}h1{color:#c8232c;border-bottom:3px solid #c8232c;padding-bottom:15px}h2{color:#333;margin-top:30px;border-left:4px solid #c8232c;padding-left:15px}ul,ol{margin:15px 0;padding-left:30px}li{margin:8px 0}</style></head><body><h1>${guide.title}</h1>${guide.content}<div style="margin-top:50px;padding-top:20px;border-top:1px solid #ddd;color:#999;font-size:13px;text-align:center"><p>周口店镇政务服务便民平台</p><p>下载时间：${new Date().toLocaleString('zh-CN')}</p></div></body></html>`;
+        const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = guide.title + '.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        alert('文件已下载！\n\n您可以：\n• 在浏览器中打开查看\n• 使用浏览器打印功能保存为PDF');
+    }
+    </script>
+</body>
+</html>

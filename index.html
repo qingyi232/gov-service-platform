@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>周口店镇政务服务便民平台</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>周口店镇政务服务便民平台</h1>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html" class="active">首页</a></li>
+                    <li><a href="service.html">办事服务</a></li>
+                    <li><a href="policy.html">政策查询</a></li>
+                    <li><a href="feedback.html">互动反馈</a></li>
+                    <li><a href="tools.html">便民辅助</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="login.html" class="btn-login">登录</a>
+                <a href="register.html" class="btn-register">注册</a>
+                <button id="elderModeBtn">长辈模式</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容区 -->
+    <main class="main-content">
+        <!-- 轮播图区域 -->
+        <section class="banner">
+            <div class="banner-content">
+                <h2>打通政务服务"最后一公里"</h2>
+                <p>便民、高效、本土化的政务服务平台</p>
+            </div>
+        </section>
+
+        <!-- 快速入口 -->
+        <section class="quick-access">
+            <div class="container">
+                <h2>快速办事</h2>
+                <div class="service-grid">
+                    <div class="service-card" onclick="location.href='service.html?type=personal'">
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
+                        </div>
+                        <h3>个人办事</h3>
+                        <p>户籍、社保、医保等个人事务办理</p>
+                    </div>
+                    <div class="service-card" onclick="location.href='service.html?type=enterprise'">
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/>
+                            </svg>
+                        </div>
+                        <h3>企业办事</h3>
+                        <p>工商注册、税务登记等企业服务</p>
+                    </div>
+                    <div class="service-card" onclick="location.href='service.html?type=livelihood'">
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                            </svg>
+                        </div>
+                        <h3>民生服务</h3>
+                        <p>教育、医疗、住房等民生事务</p>
+                    </div>
+                    <div class="service-card" onclick="location.href='policy.html'">
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                            </svg>
+                        </div>
+                        <h3>政策查询</h3>
+                        <p>涉农、文旅、营商等政策资讯</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 搜索功能 -->
+        <section class="search-section">
+            <div class="container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="请输入您要办理的事项或政策关键词">
+                    <span id="voiceSearchWrap"></span>
+                    <button id="searchBtn">搜索</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 最新政策 -->
+        <section class="policy-section">
+            <div class="container">
+                <h2>最新政策</h2>
+                <div class="policy-list" id="policyList">
+                    <!-- 动态加载政策内容 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 办事指南 -->
+        <section class="guide-section">
+            <div class="container">
+                <h2>办事指南</h2>
+                <div class="guide-grid">
+                    <div class="guide-card">
+                        <h3>涉农补贴申请</h3>
+                        <p>查看农业补贴政策及申请流程</p>
+                        <a href="service.html?type=personal">了解详情 →</a>
+                    </div>
+                    <div class="guide-card">
+                        <h3>文旅咨询</h3>
+                        <p>周口店镇文旅资源及相关服务</p>
+                        <a href="policy.html?category=tourism">了解详情 →</a>
+                    </div>
+                    <div class="guide-card">
+                        <h3>工商登记</h3>
+                        <p>个体工商户注册及变更服务</p>
+                        <a href="service.html?type=enterprise&detail=8">了解详情 →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 周口店镇政务服务便民平台 版权所有</p>
+            <p>联系电话：010-XXXXXXXX | 地址：北京市房山区周口店镇</p>
+        </div>
+    </footer>
+
+    <script src="js/voice.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+    (function() {
+        var input = document.getElementById('searchInput');
+        var wrap = document.getElementById('voiceSearchWrap');
+        if (input && wrap && window.createVoiceButton) {
+            wrap.appendChild(window.createVoiceButton(input, function() {
+                document.getElementById('searchBtn').click();
+            }));
+        }
+    })();
+    </script>
+</body>
+</html>
